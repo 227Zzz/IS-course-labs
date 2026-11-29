@@ -1,0 +1,10 @@
+experiment,input_set,algorithm,seed,generations_run,time_s,first_feasible_generation,first_feasible_time_s,reached_feasible,feasible,hard_penalty,preference_cost,balance_cost,stopped_by_time,t_fitness_ms,t_selection_ms,t_crossover_ms,t_mutation_ms
+custom,large_hard,baseline,42,1863,60.04,,,False,False,3,41,2.3214,True,0.057,0.778,0.324,17.35
+custom,large_hard,task2_init,42,1,0.12,0,0.09,True,True,0,30,1.5986,False,21.27,1.152,0.347,18.472
+custom,large_hard,task2_full,42,1,0.08,0,0.06,True,True,0,30,1.5986,False,14.867,0.689,0.359,0.289
+custom,large_hard,baseline,43,1860,60.02,,,False,False,3,40,1.0274,True,0.06,0.81,0.324,17.519
+custom,large_hard,task2_init,43,1,0.1,0,0.06,True,True,0,41,1.4907,False,14.404,1.581,0.415,20.911
+custom,large_hard,task2_full,43,1,0.08,0,0.06,True,True,0,41,1.4907,False,12.84,1.028,0.624,0.533
+custom,large_hard,baseline,44,1714,60.02,,,False,False,2,34,1.972,True,0.066,0.849,0.351,19.003
+custom,large_hard,task2_init,44,1,0.13,0,0.09,True,True,0,35,1.5456,False,11.542,1.133,0.547,16.634
+custom,large_hard,task2_full,44,1,0.09,0,0.07,True,True,0,35,1.5456,False,11.066,0.826,0.546,0.482
