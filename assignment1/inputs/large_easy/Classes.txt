@@ -1,0 +1,8 @@
+Course01 [1, 2, 2, 1]
+Course02 [2, 3, 2, 2]
+Course03 [2, 2, 2]
+Course04 [2, 2, 2]
+Course05 [1, 2, 2]
+Course06 [2, 2, 1, 3]
+Course07 [2, 3, 2, 1]
+Course08 [2]

@@ -1,0 +1,6 @@
+Teacher01 [Course01, Course04]
+Teacher02 [Course01]
+Teacher03 [Course03]
+Teacher04 [Course02, Course04]
+Teacher05 [Course02]
+Teacher06 [Course03]

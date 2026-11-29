@@ -1,0 +1,4 @@
+Course01 [1, 2]
+Course02 [3, 3]
+Course03 [3, 2, 1]
+Course04 [1, 3, 3]
