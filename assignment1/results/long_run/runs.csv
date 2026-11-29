@@ -1,0 +1,4 @@
+experiment,input_set,algorithm,seed,generations_run,time_s,first_feasible_generation,first_feasible_time_s,reached_feasible,feasible,hard_penalty,preference_cost,balance_cost,stopped_by_time,t_fitness_ms,t_selection_ms,t_crossover_ms,t_mutation_ms
+custom,large_hard,baseline,42,30000,1020.14,,,False,False,1,26,1.2472,False,0.04,0.826,0.304,19.012
+custom,large_hard,baseline,43,30000,1028.61,,,False,False,1,36,2.2111,False,0.041,0.842,0.305,19.232
+custom,large_hard,baseline,44,30000,1069.51,,,False,False,1,34,1.5986,False,0.043,0.883,0.324,19.973

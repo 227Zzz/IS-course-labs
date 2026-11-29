@@ -1,0 +1,3 @@
+experiment,input_set,algorithm,seed,generations_run,time_s,first_feasible_generation,first_feasible_time_s,reached_feasible,feasible,hard_penalty,preference_cost,balance_cost,stopped_by_time,t_fitness_ms,t_selection_ms,t_crossover_ms,t_mutation_ms
+failures,fail_capacity,multi_nsga2,42,909,312.6,,,False,False,27,52,2.7673,True,0.176,137.609,0.445,22.716
+failures,fail_teacher,multi_nsga2,42,923,316.58,,,False,False,16,65,3.5473,True,0.155,133.077,0.567,25.657
