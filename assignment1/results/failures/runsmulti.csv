@@ -1,3 +1,11 @@
 experiment,input_set,algorithm,seed,generations_run,time_s,first_feasible_generation,first_feasible_time_s,reached_feasible,feasible,hard_penalty,preference_cost,balance_cost,stopped_by_time,t_fitness_ms,t_selection_ms,t_crossover_ms,t_mutation_ms
 failures,fail_capacity,multi_nsga2,42,909,312.6,,,False,False,27,52,2.7673,True,0.176,137.609,0.445,22.716
 failures,fail_teacher,multi_nsga2,42,923,316.58,,,False,False,16,65,3.5473,True,0.155,133.077,0.567,25.657
+failures,fail_teacher,multi_nsga2,43,1070,318.23,,,False,False,14,61,3.0957,True,0.031,116.467,0.397,22.041
+failures,fail_capacity,multi_nsga2,44,942,311.47,,,False,False,27,60,1.9496,True,0.129,135.724,0.379,21.022
+failures,fail_teacher,multi_nsga2,44,1092,312.16,,,False,False,13,64,3.4034,True,0.103,114.579,0.356,20.858
+failures,fail_capacity,multi_nsga2,45,1087,316.85,,,False,False,26,52,1.4446,True,0.092,116.766,0.353,18.691
+failures,fail_teacher,multi_nsga2,45,653,305.35,,,False,False,14,71,3.7454,True,0.154,195.476,0.444,33.997
+failures,fail_capacity,multi_nsga2,46,814,317.81,,,False,False,26,48,1.586,True,0.247,157.162,0.392,23.949
+failures,fail_teacher,multi_nsga2,46,1046,323.06,,,False,False,15,60,3.2532,True,0.091,119.279,0.336,22.434
+failures,fail_capacity,multi_nsga2,43,1055,316.99,,,False,False,25,50,1.7158,True,0.083,121.034,0.351,18.838

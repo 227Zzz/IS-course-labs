@@ -1,11 +1,13 @@
-"""Runner de experimentos (Task 3 y Task 4). Configuraciones y experimentos: scheduler/configs.py
+"""Experiments runner. Experiment configurations: scheduler/configs.py
 
-Guarda en results/<experimento>/:  runs<tag>.csv, history<tag>.csv
-Reanudable: salta lo que ya esta en runs*.csv.  Desde assignment1/:
+Saves in results/<experiment>/:  runs<tag>.csv, history<tag>.csv
+Restartable: skips what's already in runs*.csv. From assignment1/:
 
   python -m scheduler.task3_evaluation --exp datasets --max-time 600
   python -m scheduler.task3_evaluation --exp datasets --folders large_easy large_hard --tag large
   python -m scheduler.task3_evaluation --folders small_hard --configs baseline pop120 --generations 500
+
+  CHANGE name later!!!
 """
 
 import argparse
@@ -39,10 +41,10 @@ HISTORY_COLS = ["experiment", "input_set", "algorithm", "seed", "generation", "t
 
 
 class Tracker:
-    """Callbacks de PyGAD: historial, primera solucion factible y tiempo de cada etapa."""
+    """PyGAD Callbacks: history, first feasible solution, and time of each stage."""
 
     def __init__(self, threshold, max_time):
-        self.threshold, self.max_time = threshold, max_time   # mejor fitness > threshold <=> factible
+        self.threshold, self.max_time = threshold, max_time   # better fitness > threshold <=> factible
         self.t0 = self.mark = time.perf_counter()
         self.first_gen = self.first_time = None
         self.stopped_by_time = False
@@ -73,7 +75,7 @@ class Tracker:
         elapsed = time.perf_counter() - self.t0
         gen = ga.generations_completed
         fit = np.asarray(ga.last_generation_fitness, dtype=float)
-        best = fit.reshape(len(fit), -1).max(axis=0)           # mejor valor de cada objetivo
+        best = fit.reshape(len(fit), -1).max(axis=0)           # best value in each objective
         if self.first_gen is None and best[0] > self.threshold:
             self.first_gen, self.first_time = gen, elapsed
         if gen == 1 or gen % HISTORY_EVERY == 0:
@@ -95,9 +97,10 @@ def make_fitness(cfg, inputs):
         return make_single_fitness(inputs, cfg["w_pref"], cfg["w_balance"], HARD_WEIGHT)
     return make_multi_fitness(inputs, HARD_WEIGHT)
 
+# TODO: change when I have Task2 code, remove if not needed
 
 def task2_options(cfg, inputs, seed, pop_size, module):
-    """Poblacion inicial / cruce / mutacion de scheduler/task2.py, segun cfg["task2"]."""
+    """Initial population / crossover / mutation from scheduler/task2.py, segun cfg["task2"]."""
     use, options = cfg["task2"], {}
     if use.get("init"):
         make_pop = getattr(module, TASK2_INTERFACE["init"])
@@ -129,11 +132,11 @@ def run_one(exp, folder, name, seed, generations, max_time, task2_module):
     ga = run_ga(inputs, **options)
     elapsed = time.perf_counter() - start
 
-    # Se re-puntua la poblacion final (last_generation_fitness puede no coincidir con ga.population)
+    # The final population is re-scored (last_generation_fitness may not match ga.population)
     population = [[int(g) for g in ind] for ind in ga.population]
     scores = [fitness_fn(inputs, decode(c)) for c in population]
     if cfg["kind"] == "multi":
-        scores = [sum(s) for s in scores]            # mejor compromiso entre los 2 objetivos
+        scores = [sum(s) for s in scores]            # Best compromise between two objectives
     best = decode(population[scores.index(max(scores))])
     hard = hard_penalty(inputs, best)
 
@@ -142,8 +145,8 @@ def run_one(exp, folder, name, seed, generations, max_time, task2_module):
     row = dict(base, generations_run=ga.generations_completed, time_s=round(elapsed, 2),
                first_feasible_generation=tracker.first_gen,
                first_feasible_time_s=None if tracker.first_time is None else round(tracker.first_time, 2),
-               reached_feasible=tracker.first_gen is not None,   # aparecio alguna vez uno factible
-               feasible=hard == 0,                               # el mejor de la poblacion FINAL lo es
+               reached_feasible=tracker.first_gen is not None,   # did feasible one appeard at some point
+               feasible=hard == 0,                               
                hard_penalty=hard, preference_cost=preference_cost(inputs, best),
                balance_cost=round(balance_cost(inputs, best), 4),
                stopped_by_time=tracker.stopped_by_time, **stage_ms)
@@ -196,7 +199,7 @@ def main():
         generations = args.generations or 3000
     jobs = list(dict.fromkeys(jobs))
 
-    # 2. Task 2 (opcional): si no existe scheduler/task2.py se saltan las configs task2_*
+    # 2. Task 2 TODO: change when I have Task2 code, remove if not needed
     task2_module = None
     if any(CONFIGS[c].get("task2") for _, c in jobs):
         try:
@@ -205,7 +208,7 @@ def main():
             print("AVISO: no existe scheduler/task2.py; se saltan las configs task2_*")
             jobs = [(d, c) for d, c in jobs if not CONFIGS[c].get("task2")]
 
-    # 3. quitar lo ya hecho (reanudar) y ejecutar; seeds en el bucle exterior
+    # 3. remove what already been done and execute; seeds in exterior loop
     name = args.exp or "custom"
     out = args.out or ROOT / "results" / name
     done = set()

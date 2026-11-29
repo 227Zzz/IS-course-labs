@@ -1,29 +1,27 @@
-"""Configuraciones de algoritmos y definicion de experimentos (Task 4).
+"""Algorithm settings and experiment definitions (Task 4).
 
-Todo lo que se puede variar vive AQUI. El runner (task3_evaluation.py) solo lee este fichero.
+Everything that can be varied lives HERE. The runner (task4_evaluation.py) only reads this file.
 
-Una CONFIGURACION describe UN algoritmo:
-    kind     : "baseline" (solo restricciones duras, Task 1)
-               "single"   (un fitness = duras + preferencias + balance)
-               "multi"    (NSGA-II con 2 objetivos [preferencias, balance])
-    w_pref, w_balance : pesos del fitness "single"
-    ga_kwargs : cualquier parametro de pygad.GA / run_ga (sol_per_pop, num_parents_mating,
-                parent_selection_type, crossover_type, mutation_percent_genes, keep_elitism...)
-    stop_at_feasible : parar en cuanto aparece un horario factible (por defecto True solo en baseline)
-    task2    : {"init": bool, "crossover": bool, "mutation": bool} -> usa scheduler/task2.py
-               (el fichero de tu companera; ver TASK2_INTERFACE mas abajo)
+A CONFIGURATION describes ONE algorithm:
+kind: "baseline" (only hard constraints, Task 1)
+"single" (one fitness = hard constraints + preferences + balance)
+"multi" (NSGA-II with 2 objectives [preferences, balance])
+w_pref, w_balance: weights for the "single" fitness
+ga_kwargs: any parameter of pygad.GA / run_ga (sol_per_pop, num_parents_mating, parent_selection_type, crossover_type, mutation_percent_genes, keep_elitism...)
+stop_at_feasible: stop as soon as a feasible schedule appears (default True only for baseline)
+task2: TODO: add!!!
 
-Un EXPERIMENTO es una lista de "grupos": cada grupo = (datasets x configuraciones).
-Asi se puede, por ejemplo, correr NSGA-II solo en los datasets pequenos.
+An EXPERIMENT is a list of "groups": each group = (datasets x configurations). 
+This way, you can, for example, run NSGA-II only on the small datasets.
 """
 
-HARD_WEIGHT = 1000  # peso de una violacion dura; debe superar con creces cualquier coste blando
-HISTORY_EVERY = 10  # guardar el mejor fitness cada N generaciones
+HARD_WEIGHT = 1000  # weight of a hard violation; it must far outweigh any soft cost
+HISTORY_EVERY = 10  # save the best fitness every N generations
 DEFAULT_SEEDS = [42, 43, 44, 45, 46]
 
 
 # ----------------------------------------------------------------------------------------
-# Interfaz esperada del fichero scheduler/task2.py (companera)
+# Task 2 Interface TODO: CHANGE !!! or remove 
 # ----------------------------------------------------------------------------------------
 # make_initial_population(inputs, n)            -> lista de n cromosomas (listas de ints)
 #                                                  (puede aceptar tambien un argumento `seed`)
@@ -40,30 +38,28 @@ TASK2_INTERFACE = {
 # Configuraciones
 # ----------------------------------------------------------------------------------------
 CONFIGS = {
-    # ---- Task 1 y Task 3 (algoritmos principales) ---------------------------------------
+    # ---- Task 1 and Task 3 (basic algorithms) ---------------------------------------
     "baseline":    {"kind": "baseline"},
     "single_1_1":  {"kind": "single", "w_pref": 1, "w_balance": 1},
     "single_5_1":  {"kind": "single", "w_pref": 5, "w_balance": 1},
     "single_1_5":  {"kind": "single", "w_pref": 1, "w_balance": 5},
     "multi_nsga2": {"kind": "multi"},
 
-    # ---- Barrido de parametros de pygad.GA (todos con fitness baseline = solo duras) -----
-    # La referencia es "baseline": sol_per_pop=60, num_parents_mating=12, tournament,
-    # single_point, mutacion "random" por defecto, keep_elitism=1.
-    "pop30":         {"kind": "baseline", "ga_kwargs": {"sol_per_pop": 30,  "num_parents_mating": 6}},
-    "pop120":        {"kind": "baseline", "ga_kwargs": {"sol_per_pop": 120, "num_parents_mating": 24}},
-    "mut5":          {"kind": "baseline", "ga_kwargs": {"mutation_percent_genes": 5}},
-    "mut25":         {"kind": "baseline", "ga_kwargs": {"mutation_percent_genes": 25}},
-    "mut_adaptive":  {"kind": "baseline", "ga_kwargs": {"mutation_type": "adaptive",
-                                                        "mutation_percent_genes": [25, 5]}},
-    "sel_rws":       {"kind": "baseline", "ga_kwargs": {"parent_selection_type": "rws"}},
-    "sel_rank":      {"kind": "baseline", "ga_kwargs": {"parent_selection_type": "rank"}},
-    "cx_two_points": {"kind": "baseline", "ga_kwargs": {"crossover_type": "two_points"}},
-    "cx_uniform":    {"kind": "baseline", "ga_kwargs": {"crossover_type": "uniform"}},
-    "elit0":         {"kind": "baseline", "ga_kwargs": {"keep_elitism": 0}},
-    "elit5":         {"kind": "baseline", "ga_kwargs": {"keep_elitism": 5}},
 
-    # ---- Task 2 (necesitan scheduler/task2.py) -------------------------------------------
+    # ---- pygad.GA parameter sweep (one parameter changed at a time) ----
+
+    # Population size (parents kept at ~20% of the population)
+    "pop30":    {"kind": "baseline", "ga_kwargs": {"sol_per_pop": 30,  "num_parents_mating": 6}},
+    "pop120":   {"kind": "baseline", "ga_kwargs": {"sol_per_pop": 120, "num_parents_mating": 24}},
+    # Mutation rate: % of genes mutated in each offspring (lower and higher than the default 10)
+    "mut5":     {"kind": "baseline", "ga_kwargs": {"mutation_percent_genes": 5}},
+    "mut25":    {"kind": "baseline", "ga_kwargs": {"mutation_percent_genes": 25}},
+    # Parent selection: rank selection instead of tournament
+    "sel_rank": {"kind": "baseline", "ga_kwargs": {"parent_selection_type": "rank"}},
+    # Elitism: no best individual is copied to the next generation (default is 1)
+    "elit0":    {"kind": "baseline", "ga_kwargs": {"keep_elitism": 0}},
+
+    # ---- Task 2 TODO: change or remove !!! -------------------------------------------
     "task2_init": {"kind": "baseline", "task2": {"init": True}},
     "task2_ops":  {"kind": "baseline", "task2": {"crossover": True, "mutation": True}},
     "task2_full": {"kind": "baseline", "task2": {"init": True, "crossover": True, "mutation": True}},
@@ -71,52 +67,51 @@ CONFIGS = {
                           "task2": {"init": True, "crossover": True, "mutation": True}},
 }
 
-# Valores por defecto segun el tipo de configuracion
+# Default values, according to the configuration type. 
 for _name, _cfg in CONFIGS.items():
     _cfg.setdefault("ga_kwargs", {})
     _cfg.setdefault("stop_at_feasible", _cfg["kind"] == "baseline")
 
 
 # ----------------------------------------------------------------------------------------
-# Experimentos
+# Experiments
 # ----------------------------------------------------------------------------------------
 SMALL = ["small_easy", "small_hard"]
 LARGE = ["large_easy", "large_hard"]
 FAILS = ["fail_capacity", "fail_teacher", "fail_soft_conflict"]
 
-PARAM_CONFIGS = ["baseline", "pop30", "pop120", "mut5", "mut25", "mut_adaptive",
-                 "sel_rws", "sel_rank", "cx_two_points", "cx_uniform", "elit0", "elit5"]
+PARAM_CONFIGS = ["baseline", "pop30", "pop120", "mut5", "mut25", "sel_rank", "elit0"]
 
 EXPERIMENTS = {
-    # Task 4 - comparar small/large y easy/hard (y Task 1 frente a Task 3)
+    # Task 4 - compare small/large and easy/hard (and Task 1 vs Task 3) TODO: Add task 2 on different sizes
     "datasets": {
         "generations": 6000,
         "groups": [
             {"datasets": SMALL + LARGE, "configs": ["baseline", "single_1_1", "multi_nsga2"]},
         ],
     },
-    # Task 3 - pesos del fitness unico frente a NSGA-II (+ frente de Pareto)
+    # Task 3 - single fitness weights versus NSGA-II
     "task3_weights": {
         "generations": 6000,
         "groups": [
-            {"datasets": SMALL, "configs": ["single_1_1", "single_5_1", "single_1_5", "multi_nsga2"]},
+            {"datasets": ["small_easy", "small_hard", "large_easy"], "configs": ["single_1_1", "single_5_1", "single_1_5", "multi_nsga2"]},
         ],
     },
-    # Task 4 - efecto de los parametros de pygad.GA
+    # Task 4 - effect of pygad.GA parameters
     "params": {
         "generations": 6000,
         "groups": [
-            {"datasets": ["small_hard", "large_easy"], "configs": PARAM_CONFIGS},
+            {"datasets": ["small_easy", "small_hard", "large_easy"], "configs": PARAM_CONFIGS},
         ],
     },
-    # Task 4 - donde falla el GA
+    # Task 4 - GA failure cases
     "failures": {
         "generations": 6000,
         "groups": [
             {"datasets": FAILS, "configs": ["baseline", "single_1_1", "multi_nsga2"]},
         ],
 },
-    # Task 4 - Task 2 (poblacion inicial + operadores propios) frente a Task 1 / Task 3
+    # Task 4 - Task 2 (initial population + own operators) compared to Task 1 / Task 3 TODO: change or remove
     "task2": {
         "generations": 6000,
         "groups": [
