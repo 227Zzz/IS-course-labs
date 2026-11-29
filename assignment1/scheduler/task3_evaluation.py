@@ -55,10 +55,14 @@ class Tracker:
         self.mark = now
 
     def on_start(self, ga):
-        self.t0 = self.mark = time.perf_counter()
+        # Keep t0: initialization and GA construction belong to total time.
+        self.mark = time.perf_counter()
 
     def on_fitness(self, ga, fitness):
         self.lap("fitness")
+        if ga.generations_completed == 0:
+            self.record(ga)
+            self.mark = time.perf_counter()
 
     def on_parents(self, ga, parents):
         self.lap("selection")
@@ -69,23 +73,32 @@ class Tracker:
     def on_mutation(self, ga, offspring):
         self.lap("mutation")
 
-    def on_generation(self, ga):
+    def record(self, ga, save=True):
         elapsed = time.perf_counter() - self.t0
         gen = ga.generations_completed
         fit = np.asarray(ga.last_generation_fitness, dtype=float)
         best = fit.reshape(len(fit), -1).max(axis=0)           # mejor valor de cada objetivo
         if self.first_gen is None and best[0] > self.threshold:
             self.first_gen, self.first_time = gen, elapsed
-        if gen == 1 or gen % HISTORY_EVERY == 0:
+        if save and (not self.history or self.history[-1][0] != gen):
             self.history.append((gen, elapsed, best[0], best[1] if len(best) > 1 else None))
+
+    def on_generation(self, ga):
+        # Check feasibility every generation, but save history at fixed intervals.
+        gen = ga.generations_completed
+        self.record(ga, save=gen == 1 or gen % HISTORY_EVERY == 0)
         self.mark = time.perf_counter()
-        if self.max_time is not None and elapsed > self.max_time:
+        if self.max_time is not None and self.mark - self.t0 > self.max_time:
             self.stopped_by_time = True
             return "stop"
 
+    def on_stop(self, ga, fitness):
+        # Include the final generation even when it is not a multiple of 10.
+        self.record(ga)
+
     def callbacks(self):
         return {name: getattr(self, name) for name in
-                ("on_start", "on_fitness", "on_parents", "on_crossover", "on_mutation", "on_generation")}
+                ("on_start", "on_fitness", "on_parents", "on_crossover", "on_mutation", "on_generation", "on_stop")}
 
 
 def make_fitness(cfg, inputs):
@@ -125,9 +138,8 @@ def run_one(exp, folder, name, seed, generations, max_time, task2_module):
     if cfg.get("task2"):
         options.update(task2_options(cfg, inputs, seed, options.get("sol_per_pop", 60), task2_module))
 
-    start = time.perf_counter()
     ga = run_ga(inputs, **options)
-    elapsed = time.perf_counter() - start
+    elapsed = time.perf_counter() - tracker.t0
 
     # Se re-puntua la poblacion final (last_generation_fitness puede no coincidir con ga.population)
     population = [[int(g) for g in ind] for ind in ga.population]

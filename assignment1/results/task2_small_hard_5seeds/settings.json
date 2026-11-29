@@ -1,0 +1,46 @@
+{
+  "dataset": "small_hard",
+  "algorithms": [
+    "baseline",
+    "task2_init",
+    "task2_ops",
+    "task2_full"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "generation_limit": 6000,
+  "time_limit_seconds": 30,
+  "population_size": 60,
+  "num_parents_mating": 12,
+  "selection": "tournament",
+  "keep_elitism": 1,
+  "baseline_crossover": "single_point",
+  "baseline_mutation": "random",
+  "fitness": "negative hard_penalty",
+  "stop_on_feasible": true,
+  "initialization_included_in_timing": true,
+  "history_every": 10,
+  "versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.5",
+    "pygad": "3.9.2"
+  },
+  "source_sha256": {
+    "scheduler/task2.py": "dc2f702447ffefa7f5ff7b53d9ec27e70660d48c293ff245eec2a0db7901ac5a",
+    "scheduler/task3_evaluation.py": "61c53c8da429249099775f257f325869f137d79d5d1a25e20dd1e9e52c49b8d4",
+    "scheduler/ga_runner.py": "d3bca483ed237e8f72950a650ab4ec4b43cda639e2084a48cb122a1c5e38cbb4",
+    "scheduler/configs.py": "b6825220fd77b3a4c2cbb53a965550705c9cf6a47f792501a8bbecd84a8728bf",
+    "scheduler/constraints.py": "16e735220b18180cb7a908ddb1d0eba5f124e5fce326c1be4efa50ea3df38c74",
+    "scheduler/chromosome.py": "4a793594683445a6487b75d025e2f660c0b0e857c4429918da83e5cf4eb604ee",
+    "inputs/small_hard/Classes.txt": "3a9c0c837bfb4e938ee4bd54ac190d98e355d9564bfca02a3c6ba5a5cb76f930",
+    "inputs/small_hard/Classrooms.txt": "e11f4573460f4ec0e4b06a3664c01a82de794ecc35e3efcd30910ec7790640bb",
+    "inputs/small_hard/Preferences.txt": "ae7c719661598aad1931c12a7a33d27b890334a1338ecfd212c15117b7cb3acf",
+    "inputs/small_hard/Teachers.txt": "ac5bee16ea529933fc81a11f369ddd9b878938ca43c5c3829519aec43e0b214b"
+  },
+  "command": "python -B -m scheduler.task3_evaluation --exp task2 --folders small_hard --configs baseline task2_init task2_ops task2_full --seeds 42 43 44 45 46 --generations 6000 --max-time 30 --out results/task2_small_hard_5seeds"
+}

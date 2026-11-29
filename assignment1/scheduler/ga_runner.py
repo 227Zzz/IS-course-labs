@@ -58,6 +58,8 @@ def run_ga(
         random_seed=random_seed,
         **settings,
     )
+    # Give custom scheduling operators access to this run's input data.
+    ga.scheduling_inputs = inputs
     ga.run()
     return ga
 

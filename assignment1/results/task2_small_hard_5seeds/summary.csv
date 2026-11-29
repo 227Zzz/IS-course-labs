@@ -1,0 +1,5 @@
+algorithm,runs,successful_runs,success_rate,median_first_feasible_seconds_successes,median_first_feasible_generation_successes,initially_feasible_runs,mean_final_hard_penalty,median_total_seconds_all_runs,time_limited_runs
+baseline,5,1,0.2,5.34,1210,0,0.8,26.37,1
+task2_init,5,4,0.8,0.01,0.0,3,0.2,0.02,0
+task2_ops,5,5,1.0,0.56,181,0,0.0,0.56,0
+task2_full,5,5,1.0,0.03,0,3,0.0,0.04,0
