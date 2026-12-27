@@ -1,0 +1,11 @@
+datasets
+pandas
+matplotlib
+scikit-learn
+nltk
+stanza
+# Stanza's English models use the legacy PyTorch checkpoint format.
+torch==2.15.0
+ipykernel
+gensim==4.4.0
+numpy
