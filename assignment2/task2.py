@@ -190,9 +190,11 @@ def plot_word_pca(embeddings):
     colors = ["#93482b", "#14665f", "#404897"]
     # Move labels apart where neighbouring words project onto the same spot.
     offsets = {
-        "CBOW": {"meeting": (-45, 5), "bank": (-28, 4), "payment": (-9, 12),
-                 "credit": (5, 1), "money": (3, -13), "login": (3, -13)},
-        "Skip-gram": {"bank": (3, -13), "credit": (-30, -10)},
+        "CBOW": {"meeting": (4, 6), "project": (-38, -12), "bank": (4, 4),
+                 "payment": (-28, 12), "credit": (-30, -10),
+                 "money": (3, -13), "login": (3, -13)},
+        "Skip-gram": {"meeting": (-39, 5), "project": (4, -10),
+                      "bank": (3, -13), "credit": (-30, -10), "password": (-5, -14), "verify": (-28, 5)},
         "GloVe": {"credit": (-35, 3), "payment": (3, -13), "meeting": (-42, 3)},
     }
     fig, axes = plt.subplots(1, 3, figsize=(14, 4.8), layout="constrained")

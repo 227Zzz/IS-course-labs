@@ -1,11 +1,15 @@
 datasets
-pandas
+pandas==2.3.3
+pyarrow==24.0.0
 matplotlib
+contourpy==1.3.3
 scikit-learn
 nltk
 stanza
 # Stanza's English models use the legacy PyTorch checkpoint format.
 torch==2.15.0
 ipykernel
-gensim==4.4.0
-numpy
+gensim==4.3.3
+numpy==1.26.4
+scipy==1.13.1
+transformers==5.27.1

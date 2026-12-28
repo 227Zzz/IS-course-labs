@@ -4,6 +4,8 @@ For Task 4, use **the linear SVM trained on TF-IDF features with URLs removed** 
 
 ## Picking up where we left off
 
+We ran Tasks 1 and 2 with Python 3.12 and gensim 4.3.3. From `assignment2`, run `python -m pip install -r requirements.txt` in your virtual environment and restart the notebook kernel.
+
 - Reuse `train`, `validation` and `test` from §1.5 of [report.ipynb](report.ipynb). If you're working outside the notebook, use `email_id` and `split` in [split_ids.csv](split_ids.csv) to recreate the splits. Keep the original row numbers as IDs when you clean the data.
 - For Task 3, use `raw_text` when you need the original email. Draw the zero-shot sample once from the existing test IDs and use the same emails for every set of candidate labels. For a direct comparison, report the other models' scores on that sample separately.
 - For Task 4, run the notebook through §2.5 to get the tuned SVM in `best_classical`. Opening the saved notebook shows the results, but you'll need to rerun the relevant cells in a fresh kernel to recreate the model. Pass the strings from `clean_removed` straight to the pipeline. It handles TF-IDF internally.
@@ -29,13 +31,11 @@ For Task 4, the SVM's `decision_function` returns a decision score. Don't interp
 | Group emails with identical cleaned text | We kept every email and prevented identical cleaned messages from appearing in different splits. We used the same groups for cross-validation. Messages with small wording changes can still end up in different splits. |
 | Remove URLs | All three classifiers scored slightly higher on validation F1 when we removed URLs than when we replaced them with `urltoken`. Each gain was under 0.15 percentage points. Both versions discard the domain, so we can't tell whether keeping it would help. |
 | Compare 9 baselines | For TF-IDF, we tried 2 URL treatments with 3 classifiers. We ran 1 experiment each for CBOW, Skip-gram and GloVe, using logistic regression on 100-dimensional mean vectors throughout. We didn't test Random Forest or Gradient Boosting, so we don't know how they'd compare. |
-| Compare TF-IDF with averaged word vectors | With URLs removed and logistic regression as the classifier, validation F1 was 96.11% for TF-IDF, 93.95% for Skip-gram, 93.20% for CBOW and 87.32% for GloVe. Averaging may dilute the influence of a few informative words in a long email. We haven't tested that explanation. |
+| Compare TF-IDF with averaged word vectors | With URLs removed and logistic regression as the classifier, validation F1 was 96.11% for TF-IDF, 93.88% for Skip-gram, 93.13% for CBOW and 87.32% for GloVe. Averaging may dilute the influence of a few informative words in a long email. We haven't tested that explanation. |
 | Apply log scaling to term frequency | Log TF beat raw TF on mean cross-validation F1 in all 12 pairs with the same classifier, C and class weights. Giving repeated words less influence may explain the gain. For the SVM with C=1 and uniform weights, validation false alarms fell from 24 to 18. Both versions missed 19 phishing emails. |
 
 We tuned both classifiers using 5-fold cross-validation on the training set. Mean phishing F1 ± standard deviation was **0.98002 ± 0.00203** for the SVM and **0.97984 ± 0.00169** for logistic regression. The gap is too small to conclude that the SVM will consistently outperform logistic regression.
 
 ## What to check in Task 4
 
-In Task 1, dollar or euro amounts appeared in 32.71% of phishing emails and 12.12% of legitimate emails. In the Word2Vec models we trained on emails, the nearest neighbours of `account` included `bank` and `transfer`. Check whether terms related to money, accounts or urgency appear among the words with the largest positive and negative logistic regression weights. Cleaning removed the currency symbols we saw in the original emails, and word similarity alone can't tell us how a term influenced a prediction.
-
-**Rerun note.** On both Word2Vec training runs, gensim 4.4.0 reported an internal exception in `our_dot_float`. Both runs produced the same metrics and nearest-neighbour rankings, and all vector values were finite. We haven't identified the cause. The TF-IDF experiments with the SVM and logistic regression don't use the Word2Vec results.
+In Task 1, dollar or euro amounts appeared in 32.71% of phishing emails and 12.12% of legitimate emails. Both Word2Vec models ranked `bank` and `paypal` among the five closest neighbours of `account`. CBOW ranked `transfer` first. Check whether terms related to money, accounts or urgency appear among the words with the largest positive and negative logistic regression weights. Cleaning removed the currency symbols we saw in the original emails, and word similarity alone can't tell us how a term influenced a prediction.
